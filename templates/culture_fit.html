@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culture Fit Analyzer - AI Career Assistant</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; box-shadow: 0 4px 20px rgba(0,0,0,0.15); padding: 1rem 0; }
+        .navbar-brand { font-weight: 700; color: white !important; font-size: 1.5rem; }
+        .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; transition: all 0.3s; }
+        .nav-link:hover, .nav-link.active { color: white !important; transform: translateY(-2px); }
+        .container-main { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .feature-section { background: white; border-radius: 25px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); margin-bottom: 30px; }
+        .page-title { text-align: center; font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .page-subtitle { text-align: center; color: #6B7280; margin-bottom: 30px; }
+        .form-control, .form-select { border: 2px solid #E5E7EB; border-radius: 12px; padding: 12px 16px; transition: all 0.3s; }
+        .form-control:focus, .form-select:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; padding: 12px 30px; font-weight: 600; border-radius: 12px; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3); }
+        .results-main { background: white; border-radius: 25px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); margin-top: 30px; }
+        .section-header { font-size: 1.3rem; font-weight: 600; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-top: 30px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid; border-image: linear-gradient(90deg, #667eea 0%, #764ba2 100%) 1; }
+        .score-display { text-align: center; padding: 30px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); border-radius: 15px; margin: 20px 0; }
+        .score-number { font-size: 4rem; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .info-card { background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05)); border-radius: 15px; padding: 20px; margin-bottom: 15px; }
+        .match-item { background: white; border: 2px solid #E5E7EB; border-radius: 12px; padding: 15px; margin-bottom: 10px; }
+        .match-high { border-left: 4px solid #10B981; }
+        .match-medium { border-left: 4px solid #F59E0B; }
+        .match-low { border-left: 4px solid #EF4444; }
+        .value-tag { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 5px 15px; border-radius: 20px; margin: 5px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-briefcase me-2"></i>AI Career Assistant
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="background: white;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('resume') }}">Resume Analyzer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('interview') }}">Interview Coach</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="advancedDropdown" role="button" data-bs-toggle="dropdown">Advanced Tools</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('career_path') }}">Career Path Predictor</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('industry_trends') }}">Industry Trends</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('rejection_insights') }}">Rejection Insights</a></li>
+                            <li><a class="dropdown-item active" href="{{ url_for('culture_fit') }}">Culture Fit</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('emotion_analysis') }}">Emotion Analysis</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('salary_negotiator_page') }}">Salary Negotiator</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('peer_matching') }}">Peer Matching</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('interview_buddy_page') }}">Interview Buddy</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('profile') }}">Profile</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-main">
+        <div class="feature-section">
+            <h1 class="page-title"><i class="fas fa-users me-2"></i>Culture Fit Analyzer</h1>
+            <p class="page-subtitle">Find companies where you'll thrive with AI-powered culture matching</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="mb-3">Your Work Values</h5>
+                    <label class="form-label fw-bold">Select your top 5 work values</label>
+                    <div class="mb-3">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="innovation" id="val1"><label class="form-check-label" for="val1">Innovation & Creativity</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="work_life_balance" id="val2"><label class="form-check-label" for="val2">Work-Life Balance</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="career_growth" id="val3"><label class="form-check-label" for="val3">Career Growth</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="collaboration" id="val4"><label class="form-check-label" for="val4">Collaboration & Teamwork</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="autonomy" id="val5"><label class="form-check-label" for="val5">Autonomy & Independence</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="social_impact" id="val6"><label class="form-check-label" for="val6">Social Impact</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="compensation" id="val7"><label class="form-check-label" for="val7">Competitive Compensation</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="stability" id="val8"><label class="form-check-label" for="val8">Job Stability</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="diversity" id="val9"><label class="form-check-label" for="val9">Diversity & Inclusion</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" value="learning" id="val10"><label class="form-check-label" for="val10">Continuous Learning</label></div>
+                    </div>
+                    
+                    <label class="form-label fw-bold">Work Environment Preference</label>
+                    <select class="form-select mb-3" id="workEnv">
+                        <option value="remote">Fully Remote</option>
+                        <option value="hybrid">Hybrid</option>
+                        <option value="office">In-Office</option>
+                        <option value="flexible">Flexible</option>
+                    </select>
+                    
+                    <label class="form-label fw-bold">Company Size Preference</label>
+                    <select class="form-select mb-3" id="companySize">
+                        <option value="startup">Startup (1-50)</option>
+                        <option value="small">Small (51-200)</option>
+                        <option value="medium">Medium (201-1000)</option>
+                        <option value="large">Large (1000+)</option>
+                        <option value="any">No Preference</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-6">
+                    <h5 class="mb-3">Company Information</h5>
+                    <label class="form-label fw-bold">Company Name</label>
+                    <input type="text" class="form-control mb-3" id="companyName" placeholder="e.g., Google, Microsoft">
+                    
+                    <label class="form-label fw-bold">Industry</label>
+                    <select class="form-select mb-3" id="industry">
+                        <option value="technology">Technology</option>
+                        <option value="finance">Finance</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="education">Education</option>
+                        <option value="retail">Retail</option>
+                        <option value="consulting">Consulting</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="other">Other</option>
+                    </select>
+                    
+                    <label class="form-label fw-bold">Company Description (Optional)</label>
+                    <textarea class="form-control mb-3" id="companyDesc" rows="3" placeholder="Brief description of the company culture, values, or mission..."></textarea>
+                    
+                    <label class="form-label fw-bold">Role You're Considering</label>
+                    <input type="text" class="form-control mb-3" id="roleName" placeholder="e.g., Software Engineer">
+                    
+                    <label class="form-label fw-bold">Additional Notes</label>
+                    <textarea class="form-control" id="notes" rows="2" placeholder="Any specific concerns or questions about culture fit..."></textarea>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary btn-lg mt-4 w-100" onclick="analyzeCultureFit()">
+                <i class="fas fa-search me-2"></i>Analyze Culture Fit
+            </button>
+        </div>
+        
+        <div id="results" class="d-none">
+            <div class="results-main">
+                <h2 class="text-center mb-4" style="color: #667eea; font-weight: 700;">Culture Fit Analysis</h2>
+                
+                <div class="score-display">
+                    <div class="score-number" id="fitScore">--</div>
+                    <p class="mb-0">Overall Culture Fit Score</p>
+                    <small class="text-muted" id="fitVerdict"></small>
+                </div>
+                
+                <div class="section-header">🎯 Value Alignment</div>
+                <div id="valueAlignment"></div>
+                
+                <div class="section-header">💼 Work Environment Match</div>
+                <div id="environmentMatch"></div>
+                
+                <div class="section-header">✅ Strengths of This Match</div>
+                <div id="strengths"></div>
+                
+                <div class="section-header">⚠️ Potential Challenges</div>
+                <div id="challenges"></div>
+                
+                <div class="section-header">❓ Questions to Ask</div>
+                <div id="questions"></div>
+                
+                <div class="section-header">📋 Decision Factors</div>
+                <div id="decisionFactors"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+    async function analyzeCultureFit() {
+        const values = [];
+        document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => values.push(cb.value));
+        
+        const workEnv = document.getElementById('workEnv').value;
+        const companySize = document.getElementById('companySize').value;
+        const companyName = document.getElementById('companyName').value.trim();
+        const industry = document.getElementById('industry').value;
+        const companyDesc = document.getElementById('companyDesc').value.trim();
+        const roleName = document.getElementById('roleName').value.trim();
+        const notes = document.getElementById('notes').value.trim();
+        
+        if (values.length === 0) {
+            Swal.fire('Missing Information', 'Please select at least one work value', 'warning');
+            return;
+        }
+        
+        if (!companyName) {
+            Swal.fire('Missing Information', 'Please enter a company name', 'warning');
+            return;
+        }
+        
+        Swal.fire({
+            title: 'Analyzing Culture Fit...',
+            html: 'AI is evaluating your compatibility<br><small>This may take 10-15 seconds</small>',
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
+        
+        try {
+            const response = await fetch('/api/analyze-culture-fit', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    user_values: values,
+                    work_environment_preference: workEnv,
+                    company_size_preference: companySize,
+                    company_name: companyName,
+                    industry: industry,
+                    company_description: companyDesc || null,
+                    role: roleName || null,
+                    additional_notes: notes || null
+                })
+            });
+            
+            const result = await response.json();
+            Swal.close();
+            
+            if (result.success) {
+                displayAnalysis(result.analysis);
+                Swal.fire({ icon: 'success', title: 'Analysis Complete!', timer: 2000, showConfirmButton: false });
+            } else {
+                Swal.fire('Error', result.error || 'Failed to analyze culture fit', 'error');
+            }
+        } catch (error) {
+            Swal.close();
+            Swal.fire('Error', 'Failed to connect to server', 'error');
+        }
+    }
+    
+    function displayAnalysis(analysis) {
+        document.getElementById('results').classList.remove('d-none');
+        document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        
+        // Overall Score
+        const score = analysis.overall_fit_score || 75;
+        document.getElementById('fitScore').textContent = score + '%';
+        
+        let verdict = '';
+        if (score >= 80) verdict = 'Excellent Match! This company aligns well with your values.';
+        else if (score >= 60) verdict = 'Good Match. Some areas align well, others need consideration.';
+        else verdict = 'Moderate Match. Significant differences to consider.';
+        document.getElementById('fitVerdict').textContent = verdict;
+        
+        // Value Alignment
+        let valueHTML = '';
+        (analysis.value_alignment || []).forEach(item => {
+            const matchClass = item.match_level === 'High' ? 'match-high' : item.match_level === 'Medium' ? 'match-medium' : 'match-low';
+            valueHTML += `
+                <div class="match-item ${matchClass}">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 style="color: #667eea;">${item.value}</h6>
+                            <p class="mb-0">${item.analysis}</p>
+                        </div>
+                        <span class="badge bg-secondary">${item.match_level}</span>
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('valueAlignment').innerHTML = valueHTML || '<p class="text-muted">No value alignment data available.</p>';
+        
+        // Environment Match
+        document.getElementById('environmentMatch').innerHTML = `
+            <div class="info-card">
+                <p>${analysis.work_environment_match || 'The company offers flexible work arrangements that may suit your preferences.'}</p>
+            </div>
+        `;
+        
+        // Strengths
+        let strengthsHTML = '<div class="info-card"><ul class="mb-0">';
+        (analysis.strengths || ['Strong alignment on core values', 'Good growth opportunities']).forEach(strength => {
+            strengthsHTML += `<li style="margin-bottom: 8px; color: #10B981;"><i class="fas fa-check me-2"></i>${strength}</li>`;
+        });
+        strengthsHTML += '</ul></div>';
+        document.getElementById('strengths').innerHTML = strengthsHTML;
+        
+        // Challenges
+        let challengesHTML = '<div class="info-card"><ul class="mb-0">';
+        (analysis.potential_challenges || ['Fast-paced environment may be demanding']).forEach(challenge => {
+            challengesHTML += `<li style="margin-bottom: 8px; color: #F59E0B;"><i class="fas fa-exclamation-triangle me-2"></i>${challenge}</li>`;
+        });
+        challengesHTML += '</ul></div>';
+        document.getElementById('challenges').innerHTML = challengesHTML;
+        
+        // Questions
+        let questionsHTML = '<div class="info-card"><ol class="mb-0">';
+        (analysis.questions_to_ask || ['What does work-life balance look like here?', 'How does the company support career growth?']).forEach(q => {
+            questionsHTML += `<li style="margin-bottom: 10px;">${q}</li>`;
+        });
+        questionsHTML += '</ol></div>';
+        document.getElementById('questions').innerHTML = questionsHTML;
+        
+        // Decision Factors
+        document.getElementById('decisionFactors').innerHTML = `
+            <div class="info-card">
+                <p><strong>Recommendation:</strong> ${analysis.recommendation || 'This could be a good fit if the strengths align with your priorities.'}</p>
+                <p class="mb-0"><strong>Key Consideration:</strong> ${analysis.key_consideration || 'Evaluate whether the potential challenges are deal-breakers for you.'}</p>
+            </div>
+        `;
+    }
+    </script>
+
+</body>
+</html>

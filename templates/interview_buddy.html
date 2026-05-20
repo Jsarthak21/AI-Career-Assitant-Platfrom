@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Buddy - AI Career Assistant</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; box-shadow: 0 4px 20px rgba(0,0,0,0.15); padding: 1rem 0; }
+        .navbar-brand { font-weight: 700; color: white !important; font-size: 1.5rem; }
+        .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; transition: all 0.3s; }
+        .nav-link:hover, .nav-link.active { color: white !important; transform: translateY(-2px); }
+        .container-main { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .feature-section { background: white; border-radius: 25px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); margin-bottom: 30px; }
+        .page-title { text-align: center; font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .page-subtitle { text-align: center; color: #6B7280; margin-bottom: 30px; }
+        .form-control, .form-select { border: 2px solid #E5E7EB; border-radius: 12px; padding: 12px 16px; transition: all 0.3s; }
+        .form-control:focus, .form-select:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; padding: 12px 30px; font-weight: 600; border-radius: 12px; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3); }
+        .buddy-container { background: white; border-radius: 25px; padding: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); margin-top: 30px; }
+        .help-card { background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05)); border-radius: 15px; padding: 20px; margin-bottom: 15px; border-left: 4px solid #667eea; }
+        .tip-badge { display: inline-block; background: linear-gradient(135deg, #10B981, #059669); color: white; padding: 5px 12px; border-radius: 15px; margin: 5px; font-size: 0.85rem; }
+        .question-input { background: #F9FAFB; border: 2px solid #E5E7EB; border-radius: 15px; padding: 20px; margin-bottom: 20px; }
+        .info-card { background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05)); border-radius: 15px; padding: 20px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-briefcase me-2"></i>AI Career Assistant
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="background: white;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('resume') }}">Resume Analyzer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('interview') }}">Interview Coach</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="advancedDropdown" role="button" data-bs-toggle="dropdown">Advanced Tools</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('career_path') }}">Career Path Predictor</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('industry_trends') }}">Industry Trends</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('rejection_insights') }}">Rejection Insights</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('culture_fit') }}">Culture Fit</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('emotion_analysis') }}">Emotion Analysis</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('salary_negotiator_page') }}">Salary Negotiator</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('peer_matching') }}">Peer Matching</a></li>
+                            <li><a class="dropdown-item active" href="{{ url_for('interview_buddy_page') }}">Interview Buddy</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('profile') }}">Profile</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-main">
+        <div class="feature-section" id="setupSection">
+            <h1 class="page-title"><i class="fas fa-robot me-2"></i>AI Interview Buddy</h1>
+            <p class="page-subtitle">Get real-time AI assistance during your interview preparation</p>
+            
+            <div class="info-card mb-4">
+                <h5 style="color: #667eea;"><i class="fas fa-lightbulb me-2"></i>How It Works</h5>
+                <p class="mb-0">Your AI buddy will provide real-time suggestions, answer tips, and confidence boosters during your interview practice. Just ask for help when you need it!</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Company Name</label>
+                    <input type="text" class="form-control mb-3" id="company" placeholder="e.g., Google">
+                    
+                    <label class="form-label fw-bold">Job Role</label>
+                    <input type="text" class="form-control mb-3" id="role" placeholder="e.g., Software Engineer">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Interview Type</label>
+                    <select class="form-select mb-3" id="interviewType">
+                        <option value="technical">Technical</option>
+                        <option value="behavioral">Behavioral</option>
+                        <option value="case">Case Study</option>
+                        <option value="system_design">System Design</option>
+                        <option value="general">General</option>
+                    </select>
+                    
+                    <label class="form-label fw-bold">Your Background (Brief)</label>
+                    <textarea class="form-control mb-3" id="background" rows="2" placeholder="e.g., 5 years in web development, React expert"></textarea>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary btn-lg w-100 mt-3" onclick="startBuddySession()">
+                <i class="fas fa-play me-2"></i>Start Interview Buddy Session
+            </button>
+        </div>
+        
+        <div id="buddySection" class="d-none">
+            <div class="buddy-container">
+                <h3 class="text-center mb-4" style="color: #667eea;">
+                    <i class="fas fa-robot me-2"></i>Your AI Buddy is Ready!
+                </h3>
+                
+                <div id="initialTips" class="mb-4"></div>
+                
+                <div class="question-input">
+                    <h5 style="color: #667eea;" class="mb-3">Need Help with a Question?</h5>
+                    <textarea class="form-control mb-3" id="questionInput" rows="3" placeholder="Type the interview question you're facing..."></textarea>
+                    <button class="btn btn-primary w-100" onclick="getHelp()">
+                        <i class="fas fa-hands-helping me-2"></i>Get AI Help
+                    </button>
+                </div>
+                
+                <div id="helpResponse" class="d-none">
+                    <h5 style="color: #667eea;" class="mb-3">
+                        <i class="fas fa-comment-dots me-2"></i>AI Buddy's Suggestions
+                    </h5>
+                    <div id="helpContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+    async function startBuddySession() {
+        const company = document.getElementById('company').value.trim();
+        const role = document.getElementById('role').value.trim();
+        const interviewType = document.getElementById('interviewType').value;
+        const background = document.getElementById('background').value.trim();
+        
+        if (!company || !role) {
+            Swal.fire('Missing Information', 'Please fill in company and role', 'warning');
+            return;
+        }
+        
+        Swal.fire({
+            title: 'Starting Session...',
+            html: 'Your AI buddy is preparing to assist you',
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
+        
+        try {
+            const response = await fetch('/api/start-buddy-session', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    company,
+                    role,
+                    interview_type: interviewType,
+                    your_background: background
+                })
+            });
+            
+            const result = await response.json();
+            Swal.close();
+            
+            if (result.success) {
+                document.getElementById('setupSection').classList.add('d-none');
+                document.getElementById('buddySection').classList.remove('d-none');
+                displayInitialTips(result.session);
+                Swal.fire({ icon: 'success', title: 'Session Started!', timer: 2000, showConfirmButton: false });
+            } else {
+                Swal.fire('Error', result.error || 'Failed to start session', 'error');
+            }
+        } catch (error) {
+            Swal.close();
+            Swal.fire('Error', 'Failed to connect to server', 'error');
+        }
+    }
+    
+    function displayInitialTips(session) {
+        const tips = session.initial_tips || [
+            'Research the company culture and values',
+            'Prepare STAR method examples',
+            'Practice common technical questions',
+            'Prepare questions to ask the interviewer'
+        ];
+        
+        let html = '<div class="info-card"><h6 style="color: #667eea;">Initial Tips for Your Interview:</h6>';
+        tips.forEach(tip => {
+            html += `<span class="tip-badge"><i class="fas fa-check me-1"></i>${tip}</span>`;
+        });
+        html += '</div>';
+        
+        document.getElementById('initialTips').innerHTML = html;
+    }
+    
+    async function getHelp() {
+        const question = document.getElementById('questionInput').value.trim();
+        
+        if (!question) {
+            Swal.fire('Missing Question', 'Please enter the interview question', 'warning');
+            return;
+        }
+        
+        Swal.fire({
+            title: 'Getting Help...',
+            html: 'AI is preparing suggestions for you',
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
+        
+        try {
+            const response = await fetch('/api/get-buddy-help', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ question })
+            });
+            
+            const result = await response.json();
+            Swal.close();
+            
+            if (result.success) {
+                displayHelp(result.help);
+            } else {
+                Swal.fire('Error', result.error || 'Failed to get help', 'error');
+            }
+        } catch (error) {
+            Swal.close();
+            Swal.fire('Error', 'Failed to connect to server', 'error');
+        }
+    }
+    
+    function displayHelp(help) {
+        document.getElementById('helpResponse').classList.remove('d-none');
+        document.getElementById('helpResponse').scrollIntoView({ behavior: 'smooth' });
+        
+        let html = '';
+        
+        if (help.approach) {
+            html += `<div class="help-card">
+                <h6 style="color: #667eea;"><i class="fas fa-route me-2"></i>Approach</h6>
+                <p class="mb-0">${help.approach}</p>
+            </div>`;
+        }
+        
+        if (help.key_points && help.key_points.length > 0) {
+            html += `<div class="help-card">
+                <h6 style="color: #667eea;"><i class="fas fa-list me-2"></i>Key Points to Cover</h6>
+                <ul class="mb-0">`;
+            help.key_points.forEach(point => {
+                html += `<li>${point}</li>`;
+            });
+            html += `</ul></div>`;
+        }
+        
+        if (help.example_answer) {
+            html += `<div class="help-card">
+                <h6 style="color: #667eea;"><i class="fas fa-comment me-2"></i>Example Answer</h6>
+                <p class="mb-0">${help.example_answer}</p>
+            </div>`;
+        }
+        
+        if (help.tips && help.tips.length > 0) {
+            html += `<div class="help-card">
+                <h6 style="color: #667eea;"><i class="fas fa-lightbulb me-2"></i>Pro Tips</h6>
+                <ul class="mb-0">`;
+            help.tips.forEach(tip => {
+                html += `<li>${tip}</li>`;
+            });
+            html += `</ul></div>`;
+        }
+        
+        document.getElementById('helpContent').innerHTML = html;
+    }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - JOB Assistant</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-danger {
+            color: white !important;
+            border-color: rgba(255,255,255,0.5) !important;
+        }
+        
+        .btn-outline-danger:hover {
+            background: rgba(255,255,255,0.2) !important;
+            border-color: white !important;
+            color: white !important;
+        }
+        
+        .container-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .hero-dashboard {
+            background: white;
+            color: #1F2937;
+            padding: 60px 40px;
+            text-align: center;
+            border-radius: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        .hero-dashboard h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .hero-dashboard .lead {
+            color: #6B7280;
+            font-size: 1.2rem;
+        }
+        
+        .hero-dashboard .badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+        
+        .quick-action-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+            border: 2px solid transparent;
+        }
+        
+        .quick-action-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+            text-decoration: none;
+            color: inherit;
+            border-color: #667eea;
+        }
+        
+        .action-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: white;
+            margin: 0 auto 25px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .quick-action-card:hover .action-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .quick-action-card h4 {
+            font-weight: 600;
+            color: #1F2937;
+            margin-bottom: 15px;
+        }
+        
+        .quick-action-card p {
+            color: #6B7280;
+            font-size: 0.95rem;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #6B7280;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: white;
+            color: #1F2937;
+            padding: 20px 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .section-title i {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .alert {
+            border-radius: 15px;
+            border: none;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+        }
+        
+        .accordion-item {
+            border: none;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .accordion-button {
+            background: white;
+            color: #1F2937;
+            font-weight: 600;
+            border-radius: 15px;
+            padding: 18px 25px;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: none;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border: none;
+        }
+        
+        .accordion-body {
+            padding: 20px 25px;
+            background: #F9FAFB;
+        }
+        
+        footer {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            margin-top: 50px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+        
+        footer p {
+            color: #6B7280;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-briefcase me-2"></i>AI Career Assistant
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="background: white;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('resume') }}">Resume Analyzer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('interview') }}">Interview Coach</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="advancedDropdown" role="button" data-bs-toggle="dropdown">Advanced Tools</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('career_path') }}">Career Path Predictor</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('industry_trends') }}">Industry Trends</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('rejection_insights') }}">Rejection Insights</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('culture_fit') }}">Culture Fit</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('emotion_analysis') }}">Emotion Analysis</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('salary_negotiator_page') }}">Salary Negotiator</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('peer_matching') }}">Peer Matching</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('interview_buddy_page') }}">Interview Buddy</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('profile') }}">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-danger ms-2" href="{{ url_for('logout') }}">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-main">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="hero-dashboard">
+            <h1 class="display-4 fw-bold">
+                <i class="fas fa-rocket me-3"></i>{{ dashboard_data.title if dashboard_data else 'Welcome to Your Career Dashboard' }}
+            </h1>
+            <p class="lead">Your AI-powered journey to landing your dream job starts here</p>
+            {% if user_role %}
+                <div class="mt-4">
+                    <span class="badge fs-6">Role: {{ user_role.replace('_', ' ').title() }}</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="row mb-5">
+            {% if dashboard_data and dashboard_data.stats %}
+                {% for stat in dashboard_data.stats %}
+                <div class="col-md-3">
+                    <div class="stats-card text-center">
+                        <div class="stat-number">{{ stat.value }}</div>
+                        <p class="text-muted mb-0">{{ stat.label }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-md-3">
+                    <div class="stats-card text-center">
+                        <div class="stat-number">12</div>
+                        <p class="stat-label mb-0">Interviews Completed</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card text-center">
+                        <div class="stat-number">84%</div>
+                        <p class="stat-label mb-0">Average Score</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card text-center">
+                        <div class="stat-number">5</div>
+                        <p class="stat-label mb-0">Resumes Analyzed</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card text-center">
+                        <div class="stat-number">+18%</div>
+                        <p class="stat-label mb-0">Improvement</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="section-title">
+            <i class="fas fa-bolt me-2"></i>Quick Actions
+        </div>
+        <div class="row g-4 mb-5">
+            {% if dashboard_data and dashboard_data.quick_actions %}
+                {% for action in dashboard_data.quick_actions %}
+                <div class="col-md-4">
+                    <a href="{{ action.url }}" class="quick-action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-{{ action.icon }}"></i>
+                        </div>
+                        <h4 class="text-center">{{ action.title }}</h4>
+                        <p class="text-center text-muted">Access {{ action.title.lower() }} features</p>
+                    </a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-md-4">
+                    <a href="{{ url_for('resume') }}" class="quick-action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h4 class="text-center">Analyze Resume</h4>
+                        <p class="text-center text-muted">Upload your resume and get AI-powered insights and recommendations</p>
+                    </a>
+                </div>
+                
+                <div class="col-md-4">
+                    <a href="{{ url_for('interview') }}" class="quick-action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h4 class="text-center">Practice Interview</h4>
+                        <p class="text-center text-muted">Simulate real interview scenarios and receive instant feedback</p>
+                    </a>
+                </div>
+                
+                <div class="col-md-4">
+                    <a href="{{ url_for('profile') }}" class="quick-action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4 class="text-center">View Profile</h4>
+                        <p class="text-center text-muted">Check your progress and personalized career recommendations</p>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Advanced Features Section -->
+        <div class="hero-dashboard mt-5">
+            <h3 class="mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">
+                <i class="fas fa-rocket me-2"></i>Advanced AI Tools
+            </h3>
+            <p class="lead mb-4">Unlock powerful career insights with our advanced AI-powered features</p>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <a href="{{ url_for('career_path') }}" class="quick-action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h5 class="text-center">Career Path</h5>
+                    <p class="text-center text-muted">Predict your 3-5 year career trajectory</p>
+                </a>
+            </div>
+            
+            <div class="col-md-3">
+                <a href="{{ url_for('industry_trends') }}" class="quick-action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h5 class="text-center">Industry Trends</h5>
+                    <p class="text-center text-muted">Stay ahead with market insights</p>
+                </a>
+            </div>
+            
+            <div class="col-md-3">
+                <a href="{{ url_for('rejection_insights') }}" class="quick-action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h5 class="text-center">Rejection Insights</h5>
+                    <p class="text-center text-muted">Learn from rejections and improve</p>
+                </a>
+            </div>
+            
+            <div class="col-md-3">
+                <a href="{{ url_for('culture_fit') }}" class="quick-action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h5 class="text-center">Culture Fit</h5>
+                    <p class="text-center text-muted">Find companies where you'll thrive</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <a href="{{ url_for('emotion_analysis') }}" class="quick-action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h5 class="text-center">Emotion Analysis</h5>
+                    <p class="text-center text-muted">Analyze confidence & emotional tone</p>
+                </a>
+            </div>
+            
+            <div class="col-md-3">
+                <a href="{{ url_for('salary_negotiator_page') }}" class="quick-action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h5 class="text-center">Salary Negotiator</h5>
+                    <p class="text-center text-muted">Practice salary negotiations with AI</p>
+                </a>
+            </div>
+            
+            <div class="col-md-3">
+                <a href="{{ url_for('peer_matching') }}" class="quick-action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h5 class="text-center">Peer Matching</h5>
+                    <p class="text-center text-muted">Find interview practice partners</p>
+                </a>
+            </div>
+            
+            <div class="col-md-3">
+                <a href="{{ url_for('interview_buddy_page') }}" class="quick-action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h5 class="text-center">Interview Buddy</h5>
+                    <p class="text-center text-muted">Real-time AI interview assistance</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="stats-card">
+                    <h4 class="mb-4">
+                        <i class="fas fa-chart-line me-2"></i>
+                        <span style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">Your Progress</span>
+                    </h4>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Keep practicing! Your interview scores have improved by 18% this week.
+                    </div>
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Your resume now matches 85% of requirements for Full Stack Developer roles.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="stats-card">
+                    <h4 class="mb-4">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <span style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">Quick Tips</span>
+                    </h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle me-2" style="color: #667eea;"></i>
+                            <span style="color: #4B5563;">Practice behavioral interviews</span>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle me-2" style="color: #667eea;"></i>
+                            <span style="color: #4B5563;">Update your resume with metrics</span>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle me-2" style="color: #667eea;"></i>
+                            <span style="color: #4B5563;">Learn the STAR method</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="stats-card">
+                    <h4 class="mb-4">
+                        <i class="fas fa-question-circle me-2"></i>
+                        <span style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">Frequently Asked Questions</span>
+                    </h4>
+                    
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq1">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                    <strong>What is an ATS (Applicant Tracking System)?</strong>
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    An Applicant Tracking System (ATS) is software used by companies to automatically screen and filter resumes. It scans resumes for keywords, skills, and qualifications to determine if candidates match job requirements. Our AI analyzer helps optimize your resume for better ATS compatibility.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                    <strong>What is Flesch-Kincaid Reading Score?</strong>
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    The Flesch-Kincaid score measures how easy your resume is to read. It includes two metrics:
+                                    <ul>
+                                        <li><strong>Reading Ease:</strong> 90-100 = Very easy, 0-30 = Very difficult</li>
+                                        <li><strong>Grade Level:</strong> Shows the U.S. grade level needed to understand your text (6-8 is ideal for resumes)</li>
+                                    </ul>
+                                    A well-written resume should be easy to read and understand.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                    <strong>What is the AI Interview Coach?</strong>
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our AI Interview Coach is an intelligent system that simulates real interview scenarios. It provides:
+                                    <ul>
+                                        <li>Practice questions tailored to your field</li>
+                                        <li>Instant feedback on your responses</li>
+                                        <li>Performance scoring and improvement suggestions</li>
+                                        <li>Behavioral and technical question preparation</li>
+                                        <li>STAR method guidance for structured answers</li>
+                                    </ul>
+                                    It helps you build confidence and improve your interview performance.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                    <strong>How does the Resume Analyzer work?</strong>
+                                </button>
+                            </h2>
+                            <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our AI-powered resume analyzer:
+                                    <ul>
+                                        <li>Extracts and analyzes text from PDF, DOC, DOCX, and TXT files</li>
+                                        <li>Checks section completeness (contact info, experience, education, skills)</li>
+                                        <li>Calculates readability scores using advanced algorithms</li>
+                                        <li>Detects technical and soft skills automatically</li>
+                                        <li>Provides job recommendations based on your skills</li>
+                                        <li>Generates personalized improvement suggestions</li>
+                                        <li>Creates professional PDF and image reports</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq5">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+                                    <strong>What file formats are supported?</strong>
+                                </button>
+                            </h2>
+                            <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We support the following file formats:
+                                    <ul>
+                                        <li><strong>PDF:</strong> Most common resume format</li>
+                                        <li><strong>DOC/DOCX:</strong> Microsoft Word documents</li>
+                                        <li><strong>TXT:</strong> Plain text files</li>
+                                    </ul>
+                                    Maximum file size: 5MB. For best results, use a clean, well-formatted resume.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5">
+        <div class="container">
+            <p class="text-muted mb-0">&copy; 2024 AI Career Assistant. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+</html>

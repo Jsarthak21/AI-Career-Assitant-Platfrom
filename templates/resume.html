@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer - AI Career Assistant</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .container-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .upload-section {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: #6B7280;
+            margin-bottom: 30px;
+        }
+        
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 20px;
+            padding: 60px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        }
+        
+        .upload-area:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-color: #764ba2;
+            transform: translateY(-5px);
+        }
+        
+        .upload-area i {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .btn-analyze {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 15px 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-analyze:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-analyze:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        /* Results Section - Side by Side Layout */
+        .results-container {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .results-sidebar {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .results-main {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        .report-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .section-header {
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, #667eea 0%, #764ba2 100%) 1;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #4B5563;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            color: #1F2937;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .score-value {
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .section-item {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .section-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .status-ok {
+            color: #10B981;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .status-missing {
+            color: #EF4444;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .skill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .skill-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .skill-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .job-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid;
+            border-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%) 1;
+            transition: all 0.3s;
+        }
+        
+        .job-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .suggestion-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .suggestion-item {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-left: 4px solid;
+            border-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%) 1;
+            transition: all 0.3s;
+        }
+        
+        .suggestion-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #E5E7EB;
+        }
+        
+        .btn-export {
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            transition: all 0.3s;
+            color: white;
+        }
+        
+        .btn-export-pdf {
+            background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        }
+        
+        .btn-export-pdf:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+        }
+        
+        .btn-export-image {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-export-image:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        @media (max-width: 1024px) {
+            .results-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .results-sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-briefcase me-2"></i>AI Career Assistant
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="background: white;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('resume') }}">Resume Analyzer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('interview') }}">Interview Coach</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="advancedDropdown" role="button" data-bs-toggle="dropdown">Advanced Tools</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('career_path') }}">Career Path Predictor</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('industry_trends') }}">Industry Trends</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('rejection_insights') }}">Rejection Insights</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('culture_fit') }}">Culture Fit</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('emotion_analysis') }}">Emotion Analysis</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('salary_negotiator_page') }}">Salary Negotiator</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('peer_matching') }}">Peer Matching</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('interview_buddy_page') }}">Interview Buddy</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('profile') }}">Profile</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-main">
+        <div class="upload-section">
+            <h1 class="page-title">
+                <i class="fas fa-file-alt me-2"></i>AI Resume Analyzer
+            </h1>
+            <p class="page-subtitle">Upload your resume to get comprehensive AI-powered analysis with personalized recommendations</p>
+            
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Drag & Drop Your Resume</h3>
+                <p class="text-muted">or click to browse</p>
+                <p class="text-muted small">Supported formats: PDF, DOC, DOCX, TXT (Max 5MB)</p>
+            </div>
+            
+            <input type="file" id="resumeFile" class="d-none" accept=".pdf,.doc,.docx,.txt">
+            
+            <div class="text-center mt-4">
+                <button class="btn-analyze" id="analyzeBtn" disabled>
+                    <i class="fas fa-brain me-2"></i>Analyze Resume
+                </button>
+            </div>
+        </div>
+        
+        <div class="results-container d-none" id="resultsContainer">
+            <!-- Sidebar with Summary -->
+            <div class="results-sidebar">
+                <h2 class="report-title">Summary</h2>
+                
+                <div class="info-card">
+                    <div class="info-label">Name</div>
+                    <div class="info-value" id="name">-</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">Email</div>
+                    <div class="info-value" id="email">-</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-label">Professional Headline</div>
+                    <div class="info-value" id="headline">-</div>
+                </div>
+                
+                <div class="score-circle">
+                    <div class="score-value" id="resumeStrength">-</div>
+                </div>
+                <p class="text-center text-muted">Resume Strength</p>
+                
+                <div class="info-card">
+                    <div class="info-label">ATS Compatibility Score</div>
+                    <div class="info-value" id="atsScore">-</div>
+                </div>
+                
+                <div class="export-buttons" style="flex-direction: column; padding-top: 20px;">
+                    <button class="btn-export btn-export-pdf" onclick="exportPDF()">
+                        <i class="fas fa-file-pdf me-2"></i>Download PDF
+                    </button>
+                    <button class="btn-export btn-export-image" onclick="exportImage()">
+                        <i class="fas fa-image me-2"></i>Download Image
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Main Content Area -->
+            <div class="results-main">
+                <h1 class="report-title">Detailed Analysis Report</h1>
+                
+                <!-- Section Completeness -->
+                <div class="section-header">Section Completeness</div>
+                <div class="section-grid" id="sectionCompleteness"></div>
+                
+                <!-- Resume Metrics -->
+                <div class="section-header">Resume Metrics</div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-label">Word Count</div>
+                            <div class="info-value" id="wordCount">-</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-label">Estimated Reading Time</div>
+                            <div class="info-value" id="readingTime">-</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Detected Skills -->
+                <div class="section-header">Detected Skills</div>
+                <div class="skill-container" id="skillsDisplay"></div>
+                
+                <!-- Top Job Recommendations -->
+                <div class="section-header">Top Job Recommendations</div>
+                <div id="jobsDisplay"></div>
+                
+                <!-- AI-Generated Suggestions -->
+                <div class="section-header">AI-Powered Improvement Suggestions</div>
+                <ul class="suggestion-list" id="suggestionsDisplay"></ul>
+                
+                <p class="text-center text-muted mt-4" id="timestamp">Generated: -</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('resumeFile');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const resultsContainer = document.getElementById('resultsContainer');
+        
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#764ba2';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.borderColor = '#667eea';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#667eea';
+            if (e.dataTransfer.files.length > 0) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileSelect();
+            }
+        });
+        
+        fileInput.addEventListener('change', handleFileSelect);
+        
+        function handleFileSelect() {
+            if (fileInput.files.length > 0) {
+                const fileName = fileInput.files[0].name;
+                uploadArea.innerHTML = `
+                    <i class="fas fa-file-check" style="color: #10B981; font-size: 4rem;"></i>
+                    <h3 style="color: #10B981;">File Selected</h3>
+                    <p>${fileName}</p>
+                    <p class="text-muted small">Click "Analyze Resume" to continue</p>
+                `;
+                analyzeBtn.disabled = false;
+            }
+        }
+        
+        analyzeBtn.addEventListener('click', async function() {
+            const file = fileInput.files[0];
+            if (!file) {
+                Swal.fire('Error', 'Please select a file first', 'error');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('resume', file);
+            
+            Swal.fire({
+                title: 'Analyzing Resume...',
+                html: 'Our AI is performing comprehensive analysis<br><small>This may take 10-15 seconds</small>',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            try {
+                const response = await fetch('/api/analyze-resume', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    Swal.close();
+                    displayResults(data.analysis);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Analysis Complete!',
+                        text: `Your resume scored ${data.analysis.summary.resume_strength}/100`,
+                        timer: 2500,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire('Error', data.error || 'Failed to analyze resume', 'error');
+                }
+            } catch (error) {
+                console.error(error);
+                Swal.fire('Error', 'An error occurred. Please try again.', 'error');
+            }
+        });
+        
+        function displayResults(analysis) {
+            // Populate Summary
+            document.getElementById('name').textContent = analysis.summary.name;
+            document.getElementById('email').textContent = analysis.summary.email || 'Not detected';
+            document.getElementById('headline').textContent = analysis.summary.headline;
+            document.getElementById('atsScore').textContent = analysis.summary.ats_score + '%';
+            document.getElementById('resumeStrength').textContent = analysis.summary.resume_strength;
+            
+            // Section Completeness - Grid Layout
+            let sectionsHtml = '';
+            for (const [section, status] of Object.entries(analysis.sections)) {
+                const statusClass = status === '[OK]' ? 'status-ok' : 'status-missing';
+                const icon = status === '[OK]' ? 'fa-check-circle' : 'fa-times-circle';
+                sectionsHtml += `
+                    <div class="section-item">
+                        <i class="fas ${icon} ${statusClass}"></i>
+                        <div style="margin-top: 8px; font-weight: 600; color: #1F2937;">
+                            ${section.charAt(0).toUpperCase() + section.slice(1)}
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('sectionCompleteness').innerHTML = sectionsHtml;
+            
+            // Basic Metrics
+            document.getElementById('wordCount').textContent = analysis.basic_metrics.word_count + ' words';
+            document.getElementById('readingTime').textContent = analysis.basic_metrics.estimated_reading_time + ' min';
+            
+            // Skills - Categorized Display
+            let skillsHtml = '';
+            if (typeof analysis.skills === 'object' && !Array.isArray(analysis.skills)) {
+                // Categorized skills
+                const categoryLabels = {
+                    'programming': '💻 Programming Languages',
+                    'web_development': '🌐 Web Development',
+                    'databases': '🗄️ Databases',
+                    'cloud_devops': '☁️ Cloud & DevOps',
+                    'data_science': '📊 Data Science & ML',
+                    'mobile': '📱 Mobile Development',
+                    'tools': '🛠️ Tools & Technologies',
+                    'soft_skills': '🤝 Soft Skills',
+                    'general': '🎯 General Skills'
+                };
+                
+                for (const [category, skills] of Object.entries(analysis.skills)) {
+                    if (skills && skills.length > 0) {
+                        const label = categoryLabels[category] || category.replace('_', ' ').toUpperCase();
+                        skillsHtml += `
+                            <div style="margin-bottom: 20px;">
+                                <h6 style="color: #667eea; font-weight: 600; margin-bottom: 10px;">${label}</h6>
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                    ${skills.map(skill => `<span class="skill-badge">${skill}</span>`).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+            } else {
+                // Fallback for flat array
+                const skills = Array.isArray(analysis.skills) ? analysis.skills : (analysis.skills_flat || []);
+                skillsHtml = skills.map(skill => `<span class="skill-badge">${skill}</span>`).join('');
+            }
+            document.getElementById('skillsDisplay').innerHTML = skillsHtml || '<p class="text-muted">No skills detected</p>';
+            
+            // Job Recommendations
+            const jobsHtml = analysis.job_recommendations.map(job => 
+                `<div class="job-card">
+                    <h5 style="margin-bottom: 8px; color: #1F2937;">${job.role}</h5>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="flex: 1; background: #E5E7EB; border-radius: 10px; height: 8px; overflow: hidden;">
+                            <div style="width: ${job.match}%; height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);"></div>
+                        </div>
+                        <span style="font-weight: 600; color: #667eea;">${job.match}%</span>
+                    </div>
+                </div>`
+            ).join('');
+            document.getElementById('jobsDisplay').innerHTML = jobsHtml;
+            
+            // Suggestions
+            const suggestionsHtml = analysis.suggestions.map(suggestion => 
+                `<li class="suggestion-item">
+                    <i class="fas fa-lightbulb" style="color: #667eea; margin-right: 10px;"></i>
+                    ${suggestion}
+                </li>`
+            ).join('');
+            document.getElementById('suggestionsDisplay').innerHTML = suggestionsHtml;
+            
+            // Timestamp
+            document.getElementById('timestamp').textContent = 'Generated: ' + analysis.generated_at;
+            
+            resultsContainer.classList.remove('d-none');
+            resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        function exportPDF() {
+            window.location.href = '/api/export-resume-report-pdf';
+        }
+        
+        function exportImage() {
+            window.location.href = '/api/export-resume-report-image';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rejection Insights - AI Career Assistant</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; box-shadow: 0 4px 20px rgba(0,0,0,0.15); padding: 1rem 0; }
+        .navbar-brand { font-weight: 700; color: white !important; font-size: 1.5rem; }
+        .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; transition: all 0.3s; }
+        .nav-link:hover, .nav-link.active { color: white !important; transform: translateY(-2px); }
+        .container-main { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .feature-section { background: white; border-radius: 25px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); margin-bottom: 30px; }
+        .page-title { text-align: center; font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .page-subtitle { text-align: center; color: #6B7280; margin-bottom: 30px; }
+        .form-control, .form-select { border: 2px solid #E5E7EB; border-radius: 12px; padding: 12px 16px; transition: all 0.3s; }
+        .form-control:focus, .form-select:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; padding: 12px 30px; font-weight: 600; border-radius: 12px; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3); }
+        .btn-success { background: linear-gradient(135deg, #10B981 0%, #059669 100%); border: none; }
+        .btn-danger { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); border: none; }
+        .results-main { background: white; border-radius: 25px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); margin-top: 30px; }
+        .section-header { font-size: 1.3rem; font-weight: 600; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-top: 30px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid; border-image: linear-gradient(90deg, #667eea 0%, #764ba2 100%) 1; }
+        .rejection-item { background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(220, 38, 38, 0.05)); border-left: 4px solid #EF4444; padding: 15px; margin-bottom: 10px; border-radius: 8px; }
+        .info-card { background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05)); border-radius: 15px; padding: 20px; margin-bottom: 15px; }
+        .score-display { text-align: center; padding: 20px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); border-radius: 15px; margin: 20px 0; }
+        .score-number { font-size: 3rem; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .recommendation-item { background: white; border: 2px solid #E5E7EB; border-radius: 12px; padding: 15px; margin-bottom: 10px; transition: all 0.3s; }
+        .recommendation-item:hover { border-color: #667eea; transform: translateY(-2px); }
+        .priority-high { border-left: 4px solid #EF4444; }
+        .priority-medium { border-left: 4px solid #F59E0B; }
+        .priority-low { border-left: 4px solid #10B981; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-briefcase me-2"></i>AI Career Assistant
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="background: white;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('resume') }}">Resume Analyzer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('interview') }}">Interview Coach</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="advancedDropdown" role="button" data-bs-toggle="dropdown">Advanced Tools</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('career_path') }}">Career Path Predictor</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('industry_trends') }}">Industry Trends</a></li>
+                            <li><a class="dropdown-item active" href="{{ url_for('rejection_insights') }}">Rejection Insights</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('culture_fit') }}">Culture Fit</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('emotion_analysis') }}">Emotion Analysis</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('salary_negotiator_page') }}">Salary Negotiator</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('peer_matching') }}">Peer Matching</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('interview_buddy_page') }}">Interview Buddy</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('profile') }}">Profile</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-main">
+        <div class="feature-section">
+            <h1 class="page-title"><i class="fas fa-chart-bar me-2"></i>Rejection Insights</h1>
+            <p class="page-subtitle">Turn your rejections into learning opportunities with AI analysis</p>
+            
+            <div class="row">
+                <div class="col-md-8">
+                    <h5 class="mb-3">Add a Rejection</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Company Name</label>
+                            <input type="text" class="form-control" id="companyName" placeholder="e.g., Google">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Role</label>
+                            <input type="text" class="form-control" id="roleName" placeholder="e.g., Software Engineer">
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Rejection Stage</label>
+                            <select class="form-select" id="rejectionStage">
+                                <option value="application">Application/Resume Screen</option>
+                                <option value="phone">Phone/Initial Screen</option>
+                                <option value="technical">Technical Interview</option>
+                                <option value="final">Final/Onsite Interview</option>
+                                <option value="offer">After Offer Discussion</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Date</label>
+                            <input type="date" class="form-control" id="rejectionDate">
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <label class="form-label fw-bold">Feedback (if any)</label>
+                        <textarea class="form-control" id="feedback" rows="2" placeholder="Any feedback you received..."></textarea>
+                    </div>
+                    <div class="mt-3">
+                        <label class="form-label fw-bold">Your Notes</label>
+                        <textarea class="form-control" id="notes" rows="2" placeholder="Your thoughts on what went wrong..."></textarea>
+                    </div>
+                    <button class="btn btn-success mt-3" onclick="addRejection()">
+                        <i class="fas fa-plus me-2"></i>Add Rejection
+                    </button>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="mb-3">Quick Stats</h5>
+                    <div class="info-card text-center">
+                        <h3 id="totalRejections" style="color: #667eea;">0</h3>
+                        <p class="mb-0">Total Rejections</p>
+                    </div>
+                    <div class="info-card text-center">
+                        <h3 id="mostCommonStage" style="color: #667eea;">-</h3>
+                        <p class="mb-0">Most Common Stage</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <h5 class="mb-3">Your Rejections</h5>
+                <div id="rejectionsList"></div>
+            </div>
+            
+            <button class="btn btn-primary btn-lg mt-4 w-100" onclick="analyzeRejections()" id="analyzeBtn" disabled>
+                <i class="fas fa-brain me-2"></i>Analyze My Rejections
+            </button>
+        </div>
+        
+        <div id="results" class="d-none">
+            <div class="results-main">
+                <h2 class="text-center mb-4" style="color: #667eea; font-weight: 700;">Rejection Analysis Report</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="score-display">
+                            <div class="score-number" id="applicationScore">--</div>
+                            <p class="mb-0">Application Quality Score</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="score-display">
+                            <div class="score-number" id="interviewScore">--</div>
+                            <p class="mb-0">Interview Performance Score</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-header">📊 Pattern Analysis</div>
+                <div id="patternAnalysis"></div>
+                
+                <div class="section-header">🎯 Specific Recommendations</div>
+                <div id="recommendations"></div>
+                
+                <div class="section-header">💪 Your Strengths</div>
+                <div id="strengths"></div>
+                
+                <div class="section-header">📈 Success Probability</div>
+                <div id="successProbability"></div>
+                
+                <div class="section-header">📋 Next 30 Days Action Plan</div>
+                <div id="actionPlan"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+    let rejections = [];
+    
+    function addRejection() {
+        const company = document.getElementById('companyName').value.trim();
+        const role = document.getElementById('roleName').value.trim();
+        const stage = document.getElementById('rejectionStage').value;
+        const date = document.getElementById('rejectionDate').value;
+        const feedback = document.getElementById('feedback').value.trim();
+        const notes = document.getElementById('notes').value.trim();
+        
+        if (!company || !role || !date) {
+            Swal.fire('Missing Information', 'Please fill in Company, Role, and Date', 'warning');
+            return;
+        }
+        
+        const rejection = {
+            company_name: company,
+            role: role,
+            rejection_stage: stage,
+            rejection_date: date,
+            feedback: feedback || null,
+            your_notes: notes || null
+        };
+        
+        rejections.push(rejection);
+        updateRejectionsList();
+        clearForm();
+        
+        Swal.fire({ icon: 'success', title: 'Rejection Added!', timer: 1500, showConfirmButton: false });
+    }
+    
+    function updateRejectionsList() {
+        const list = document.getElementById('rejectionsList');
+        const total = document.getElementById('totalRejections');
+        const commonStage = document.getElementById('mostCommonStage');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        
+        total.textContent = rejections.length;
+        
+        if (rejections.length === 0) {
+            list.innerHTML = '<p class="text-muted">No rejections added yet. Add some to get insights!</p>';
+            analyzeBtn.disabled = true;
+            commonStage.textContent = '-';
+            return;
+        }
+        
+        // Find most common stage
+        const stages = rejections.map(r => r.rejection_stage);
+        const stageCount = {};
+        stages.forEach(s => stageCount[s] = (stageCount[s] || 0) + 1);
+        const mostCommon = Object.keys(stageCount).reduce((a, b) => stageCount[a] > stageCount[b] ? a : b);
+        commonStage.textContent = mostCommon.charAt(0).toUpperCase() + mostCommon.slice(1);
+        
+        let html = '';
+        rejections.forEach((rejection, index) => {
+            html += `
+                <div class="rejection-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 style="color: #EF4444; margin-bottom: 5px;">${rejection.company_name} - ${rejection.role}</h6>
+                            <p class="mb-1"><strong>Stage:</strong> ${rejection.rejection_stage.charAt(0).toUpperCase() + rejection.rejection_stage.slice(1)}</p>
+                            <p class="mb-1"><strong>Date:</strong> ${rejection.rejection_date}</p>
+                            ${rejection.feedback ? `<p class="mb-1"><strong>Feedback:</strong> ${rejection.feedback}</p>` : ''}
+                            ${rejection.your_notes ? `<p class="mb-0"><strong>Notes:</strong> ${rejection.your_notes}</p>` : ''}
+                        </div>
+                        <button class="btn btn-danger btn-sm" onclick="removeRejection(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+        
+        list.innerHTML = html;
+        analyzeBtn.disabled = false;
+    }
+    
+    function removeRejection(index) {
+        rejections.splice(index, 1);
+        updateRejectionsList();
+    }
+    
+    function clearForm() {
+        document.getElementById('companyName').value = '';
+        document.getElementById('roleName').value = '';
+        document.getElementById('rejectionDate').value = '';
+        document.getElementById('feedback').value = '';
+        document.getElementById('notes').value = '';
+    }
+    
+    async function analyzeRejections() {
+        if (rejections.length === 0) {
+            Swal.fire('No Data', 'Please add some rejections first', 'warning');
+            return;
+        }
+        
+        Swal.fire({
+            title: 'Analyzing Rejections...',
+            html: 'AI is finding patterns in your rejections<br><small>This may take 10-15 seconds</small>',
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
+        
+        try {
+            const response = await fetch('/api/analyze-rejections', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ rejections })
+            });
+            
+            const result = await response.json();
+            Swal.close();
+            
+            if (result.success) {
+                displayAnalysis(result.analysis);
+                Swal.fire({ icon: 'success', title: 'Analysis Complete!', timer: 2000, showConfirmButton: false });
+            } else {
+                Swal.fire('Error', result.error || 'Failed to analyze rejections', 'error');
+            }
+        } catch (error) {
+            Swal.close();
+            Swal.fire('Error', 'Failed to connect to server', 'error');
+        }
+    }
+    
+    function displayAnalysis(analysis) {
+        document.getElementById('results').classList.remove('d-none');
+        document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        
+        // Scores
+        document.getElementById('applicationScore').textContent = analysis.application_quality_score || 65;
+        document.getElementById('interviewScore').textContent = analysis.interview_performance_score || 60;
+        
+        // Pattern Analysis
+        const pattern = analysis.pattern_analysis || {};
+        document.getElementById('patternAnalysis').innerHTML = `
+            <div class="info-card">
+                <h6 style="color: #667eea;">Primary Weakness</h6>
+                <p>${pattern.primary_weakness || 'Need more data for accurate analysis'}</p>
+                
+                <h6 style="color: #667eea; margin-top: 15px;">Stage Insights</h6>
+                <p>${pattern.rejection_stage_insights || 'Most rejections at application stage suggest resume improvements needed'}</p>
+                
+                <h6 style="color: #667eea; margin-top: 15px;">Role Matching</h6>
+                <p>${pattern.role_mismatch_analysis || 'Consider targeting roles matching your experience level'}</p>
+            </div>
+        `;
+        
+        // Recommendations
+        let recHTML = '';
+        (analysis.specific_recommendations || []).forEach(rec => {
+            const priorityClass = rec.priority === 'High' ? 'priority-high' : rec.priority === 'Medium' ? 'priority-medium' : 'priority-low';
+            recHTML += `
+                <div class="recommendation-item ${priorityClass}">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 style="color: #667eea; margin: 0;">${rec.recommendation}</h6>
+                        <span class="badge bg-secondary">${rec.priority}</span>
+                    </div>
+                    <p class="mb-1"><strong>Expected Impact:</strong> ${rec.expected_impact}</p>
+                    <p class="mb-1"><strong>Time:</strong> ${rec.implementation_time}</p>
+                    <p class="mb-0"><small>${rec.specific_actions ? rec.specific_actions.join(', ') : ''}</small></p>
+                </div>
+            `;
+        });
+        document.getElementById('recommendations').innerHTML = recHTML || '<p class="text-muted">No specific recommendations available.</p>';
+        
+        // Strengths
+        let strengthsHTML = '<div class="info-card"><ul class="mb-0">';
+        (analysis.positive_indicators || []).forEach(strength => {
+            strengthsHTML += `<li style="margin-bottom: 8px; color: #10B981;"><i class="fas fa-check me-2"></i>${strength}</li>`;
+        });
+        strengthsHTML += '</ul></div>';
+        document.getElementById('strengths').innerHTML = strengthsHTML;
+        
+        // Success Probability
+        document.getElementById('successProbability').innerHTML = `
+            <div class="info-card text-center">
+                <h3 style="color: #10B981;">${analysis.success_probability || '75% with improvements'}</h3>
+                <p class="mb-0">Estimated success rate if you follow the recommendations</p>
+            </div>
+        `;
+        
+        // Action Plan
+        let actionHTML = '<div class="info-card"><ol class="mb-0">';
+        (analysis.next_steps || ['Revise resume', 'Practice interviews', 'Target 5-10 applications per week']).forEach(step => {
+            actionHTML += `<li style="margin-bottom: 10px;">${step}</li>`;
+        });
+        actionHTML += '</ol></div>';
+        document.getElementById('actionPlan').innerHTML = actionHTML;
+    }
+    
+    // Initialize
+    updateRejectionsList();
+    </script>
+
+</body>
+</html>
